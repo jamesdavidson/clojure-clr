@@ -30,6 +30,11 @@ jobs:
           msbuild build.proj -t:Test -p:TestTargetFramework=${{ env.X }} -p:Configuration=Release
           msbuild build.proj -t:TestGen -p:TestTargetFramework=${{ env.X }} -p:Configuration=Release
 
+      - name: Get ILMerge tool
+        shell: powershell
+        run: |
+          Install-Package ilmerge -Version 3.0.29 -Force
+
       - name: Package
         shell: powershell
         working-directory: ./Clojure
